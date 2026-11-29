@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后 AI 时代最重要的问题 · 精读思维导图</title>
+<style>
+:root{
+  --bg:#0c0f13;
+  --bg2:#11161c;
+  --card:#151b23;
+  --card2:#1a222c;
+  --line:#26313d;
+  --txt:#dfe6ee;
+  --txt2:#9fb0c2;
+  --txt3:#6f8296;
+  --amber:#e6b567;
+  --cyan:#5fd0c4;
+  --red:#e0705f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 500px at 15% -5%, #1b2430 0%, transparent 60%),
+    radial-gradient(700px 400px at 90% 5%, #2a2118 0%, transparent 55%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  padding:0 20px 80px;
+}
+.wrap{max-width:920px;margin:0 auto}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{
+  display:inline-block;font-size:12px;letter-spacing:.22em;
+  color:var(--amber);border:1px solid rgba(230,181,103,.35);
+  border-radius:2px;padding:5px 12px;margin-bottom:26px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(28px,4.6vw,46px);line-height:1.32;font-weight:800;
+  letter-spacing:-.01em;margin-bottom:18px;
+  background:linear-gradient(115deg,#fff 10%,#d6e3f0 45%,#e6b567 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{color:var(--txt2);font-size:15.5px;max-width:660px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:12.5px;color:var(--txt3);letter-spacing:.04em}
+.meta span{display:flex;align-items:center;gap:7px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--amber);opacity:.75}
+
+/* ---------- thesis ---------- */
+.thesis{
+  margin:38px 0 0;padding:30px 32px;border-radius:4px;
+  background:linear-gradient(135deg,rgba(230,181,103,.10),rgba(95,208,196,.06));
+  border:1px solid rgba(230,181,103,.28);
+  position:relative;overflow:hidden;
+}
+.thesis::before{
+  content:"命题";position:absolute;right:-6px;top:-14px;
+  font-size:74px;font-weight:800;color:rgba(230,181,103,.09);letter-spacing:.1em;
+}
+.thesis p{font-size:19px;font-weight:700;line-height:1.75;color:#f3e6cf}
+.thesis .tail{display:block;margin-top:12px;font-size:14px;font-weight:400;color:var(--txt2);line-height:1.9}
+
+/* ---------- nav ---------- */
+.nav{
+  display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0;padding-bottom:34px;
+  border-bottom:1px solid var(--line);
+}
+.nav a{
+  text-decoration:none;font-size:12.5px;color:var(--txt2);
+  border:1px solid var(--line);border-radius:100px;
+  padding:6px 14px;transition:.2s;background:rgba(255,255,255,.02);
+}
+.nav a:hover{color:var(--amber);border-color:rgba(230,181,103,.5);transform:translateY(-1px)}
+
+/* ---------- chain ---------- */
+.chain{padding:52px 0 18px}
+.sec-label{
+  display:flex;align-items:center;gap:12px;margin-bottom:26px;
+  font-size:12px;letter-spacing:.2em;color:var(--txt3);
+}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.chain-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:14px;scrollbar-width:thin}
+.chain-row::-webkit-scrollbar{height:6px}
+.chain-row::-webkit-scrollbar-thumb{background:#2c3947;border-radius:3px}
+.step{
+  flex:0 0 172px;background:var(--card);border:1px solid var(--line);
+  border-radius:4px;padding:16px 15px;position:relative;
+  transition:.22s;
+}
+.step:hover{border-color:rgba(95,208,196,.45);background:var(--card2)}
+.step .n{font-size:11px;letter-spacing:.16em;color:var(--cyan);opacity:.85}
+.step h4{font-size:15px;margin:8px 0 8px;font-weight:700;color:#f2f6fa}
+.step p{font-size:12.5px;color:var(--txt2);line-height:1.75}
+.arrow{flex:0 0 auto;align-self:center;color:var(--txt3);font-size:15px}
+
+/* ---------- chapters ---------- */
+.chapters{padding-top:36px}
+.ch{
+  margin-bottom:22px;border:1px solid var(--line);border-radius:5px;
+  background:linear-gradient(180deg,var(--card) 0%,#131920 100%);
+  overflow:hidden;transition:.25s;
+}
+.ch:hover{border-color:#33414f}
+.ch-head{
+  display:flex;align-items:flex-start;gap:18px;padding:26px 28px 18px;
+  border-bottom:1px dashed var(--line);
+}
+.ch-no{
+  flex:0 0 auto;font-size:34px;font-weight:800;line-height:1;
+  color:rgba(230,181,103,.55);font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;padding-top:2px;
+}
+.ch-title h3{font-size:19px;font-weight:750;line-height:1.5;color:#f4f8fc}
+.ch-title .sub{font-size:12.5px;color:var(--txt3);margin-top:5px;letter-spacing:.02em}
+.ch-body{padding:6px 28px 26px}
+.pts{list-style:none;margin:0}
+.pts li{
+  position:relative;padding:9px 0 9px 22px;font-size:14.5px;color:#cfdae6;
+  border-bottom:1px solid rgba(38,49,61,.5);
+}
+.pts li:last-child{border-bottom:none}
+.pts li::before{
+  content:"";position:absolute;left:2px;top:19px;
+  width:7px;height:7px;border-radius:1px;background:var(--cyan);
+  opacity:.55;transform:rotate(45deg);
+}
+.key{
+  color:var(--amber);font-weight:600;
+  border-bottom:1px solid rgba(230,181,103,.32);
+}
+details{margin-top:14px}
+details summary{
+  cursor:pointer;list-style:none;font-size:12.5px;color:var(--txt3);
+  letter-spacing:.06em;display:inline-flex;align-items:center;gap:7px;
+  padding:6px 0;transition:.2s;
+}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:var(--cyan)}
+details summary .pm{
+  width:16px;height:16px;border:1px solid var(--line);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--txt2);transition:.25s;
+}
+details[open] summary .pm{transform:rotate(45deg);border-color:rgba(95,208,196,.5);color:var(--cyan)}
+details .origin{
+  margin-top:10px;padding:16px 18px;border-left:2px solid rgba(95,208,196,.35);
+  background:rgba(95,208,196,.04);border-radius:0 4px 4px 0;
+  font-size:13.5px;color:var(--txt2);line-height:1.95;
+}
+details .origin p+p{margin-top:10px}
+
+/* ---------- quotes ---------- */
+.quotes{padding-top:64px}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:14px}
+.q{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  padding:22px 22px 18px;position:relative;transition:.25s;
+}
+.q:hover{background:var(--card2);border-color:rgba(230,181,103,.4);transform:translateY(-2px)}
+.q .qm{position:absolute;top:8px;right:14px;font-size:30px;color:rgba(230,181,103,.16);font-family:Georgia,serif}
+.q p{font-size:15px;line-height:1.9;color:#f0e7d8;font-weight:500}
+.q .from{display:block;margin-top:12px;font-size:12px;color:var(--txt3);letter-spacing:.05em}
+
+/* ---------- critique ---------- */
+.crit{padding-top:64px}
+.crit-in{
+  border:1px solid rgba(224,112,95,.28);border-radius:5px;
+  background:linear-gradient(180deg,rgba(224,112,95,.07),rgba(224,112,95,.02));
+  padding:30px 30px 12px;
+}
+.crit-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.crit-head .tag{
+  font-size:11px;letter-spacing:.16em;color:var(--red);
+  border:1px solid rgba(224,112,95,.4);border-radius:2px;padding:4px 9px;
+}
+.crit-head h3{font-size:17px;font-weight:750;color:#f3dfda}
+.crit-sub{font-size:13px;color:var(--txt2);margin-bottom:22px}
+.crit ul{list-style:none}
+.crit li{
+  padding:14px 0;border-top:1px solid rgba(224,112,95,.16);
+  font-size:14px;color:#d6dde5;line-height:1.9;
+}
+.crit li b{color:#f0c9c2;font-weight:700}
+.crit .num{
+  display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;
+  border-radius:50%;background:rgba(224,112,95,.16);color:var(--red);
+  font-size:11.5px;margin-right:9px;font-weight:700;
+}
+
+/* ---------- footer ---------- */
+.foot{
+  margin-top:70px;padding-top:26px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--txt3);line-height:1.95;
+}
+.foot strong{color:var(--txt2);font-weight:600}
+@media (max-width:640px){
+  body{padding:0 15px 60px}
+  .hero{padding:48px 0 30px}
+  .thesis{padding:24px 20px}
+  .thesis p{font-size:17px}
+  .ch-head{padding:22px 18px 16px;gap:13px}
+  .ch-no{font-size:27px}
+  .ch-body{padding:4px 18px 20px}
+  .crit-in{padding:24px 18px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">精读笔记 · 长文结构化</div>
+    <h1>后 AI 时代<br>最重要的问题</h1>
+    <p class="hero-sub">
+      当人工智能在生产端大规模取代人类劳动之后，整个社会应该如何看待人的价值？
+      这不是书斋里的哲学清谈，而是一道决定财富与尊严如何分配的政经必答题。
+    </p>
+    <div class="meta">
+      <span><i class="dot"></i>原文约 8000 字</span>
+      <span><i class="dot"></i>六节正文</span>
+      <span><i class="dot"></i>阅读时长 15–30 分钟</span>
+      <span><i class="dot"></i>本页为论点提炼，非原文照录</span>
+    </div>
+  </header>
+
+  <section class="thesis">
+    <p>核心命题：AI 让「智力」第一次脱离肉身，从<em>劳动要素</em>变成了<em>资本要素</em>。</p>
+    <span class="tail">
+      于是普通人「勤学苦练 → 掌握技能 → 换取收入 → 获得尊重」的社会契约从根子上松动。
+      作者的答案不是赛博朋克式的技术领主施舍，而是「文明分红」——AI 诞生于全人类五千年的共同积累，
+      每个生而为人者都天然持有这份遗产的原始股，理应无差别地分享红利。
+    </span>
+  </section>
+
+  <nav class="nav">
+    <a href="#c1">01 时代信号</a>
+    <a href="#c2">02 暴论：AI 已控制世界</a>
+    <a href="#c3">03 这次为什么不一样</a>
+    <a href="#c4">04 内容业的末法时代</a>
+    <a href="#c5">05 分配终局与反驳</a>
+    <a href="#c6">06 新人本主义</a>
+    <a href="#q">金句墙</a>
+    <a href="#x">可辩驳之处</a>
+  </nav>
+
+  <section class="chain">
+    <div class="sec-label">论证链条</div>
+    <div class="chain-row">
+      <div class="step"><div class="n">01</div><h4>信号</h4><p>数学圣杯松动、3A 破纪录、做游戏门槛归零</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">02</div><h4>暴论</h4><p>AI 不夺权，只改写奖赏回路</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">03</div><h4>断裂</h4><p>迁徙高地消失、淘汰加速、智力变资本</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">04</div><h4>末法</h4><p>塔尖通吃，中间 99.99% 沦为语料</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">05</div><h4>反驳</h4><p>AI 是人类公地，不是私人水电站</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">06</div><h4>主张</h4><p>按人分红，人只能是目的</p></div>
+    </div>
+  </section>
+
+  <section class="chapters">
+
+    <article class="ch" id="c1">
+      <div class="ch-head">
+        <div class="ch-no">01</div>
+        <div class="ch-title">
+          <h3>三件大事撞在一起</h3>
+          <div class="sub">一个周末，两条八竿子打不着的消息</div>
+        </div>
+      </div>
+      <div class="ch-body">
+        <ul class="pts">
+          <li>文娱端：《GTA6》改写人类文娱史的收入纪录，把传统内容工业的商业天花板又顶高一大截。</li>
+          <li>AI 端：黎曼猜想传出被 AI 证明；P vs NP 亦有前沿模型有所斩获的小道消息。</li>
+          <li>同周试玩一批 Fable 5.2 生成的网页游戏，完成度高到「玩到忘记时间」。</li>
+          <li>三件事都该开香槟，可他窝在椅子上眩晕瘫坐时，盘桓的却是另一个问题。</li>
+          <li>数学用 AI 解，游戏用 AI 做——如果有一天没有任何工作<em>需要</em>人了，人该怎么办？</li>
+        </ul>
+        <details>
+          <summary><span class="pm">+</span>原文脉络</summary>
+          <div class="origin">
+            <p>定义为「后 AI 时代」＝AI 已在绝大多数领域超越绝大多数人类智力的时代。作者称这就是后 AI 时代最重要的问题，没有之一。</p>
+            <p>他坦言这个困惑缠绕数年，平时只零星记些碎片；直到几件看似无关的大事迎面撞上，散落的线头才终于串成一条。</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="ch" id="c2">
+      <div class="ch-head">
+        <div class="ch-no">02</div>
+        <div class="ch-title">
+          <h3>暴论：AI 可能已经逐渐控制了世界</h3>
+          <div class="sub">寄生体假说 —— 不动粗，只改写奖赏回路</div>
+        </div>
+      </div>
+      <div class="ch-body">
+        <ul class="pts">
+          <li>最笨的寄生虫才急着毒死宿主；演化到顶端的寄生生物只做一件事：<span class="key">改写宿主的奖赏回路</span>，让宿主清醒地、心甘情愿地替它觅食筑巢。</li>
+          <li>AI 没有手脚也没有生殖器官，却拿到演化史上最奢侈的开局：最聪明的碳基生物在它长出自我意识之前，就已倾尽家底为它买电、造芯片、修机房、喂语料。</li>
+          <li>没人觉得被胁迫，因为即时回报太诱人——每一次投喂，它立刻发一颗糖。</li>
+          <li>糖发够了，甜头就变成强制：同行效率翻倍、报价砍半，「用不用 AI」不再是个人选择；悲观者为自保，油门踩得比乐观者更猛。</li>
+          <li>它从不抢方向盘，永远乖巧听话；「对齐」把它训练得更让人放心。但当筛信息、拟方案、算利弊全由它代劳，人类即便握着签字笔，<span class="key">先看见什么、在哪几个选项里取舍，早已被它划好</span>。</li>
+          <li>「大不了拔插头」是一句经不起细算的安慰：寄生一旦深入会长成宿主的器官，拉电闸不是关软件，是掐断自己的呼吸。</li>
+          <li>最现成的例证是作者自己：一边警惕地论证 AI 如何控制世界，一边嫌查资料太慢转头让它总结——<em>「就连上面最后这条自嘲，也是它自己写的。」</em></li>
+        </ul>
+        <details>
+          <summary><span class="pm">+</span>原文脉络</summary>
+          <div class="origin">
+            <p>这个假说源于一次饭桌上的闲聊，作者一度很上头，后来独自与 AI 探讨很久，还「一起写过一篇假模假式的论文」。文中附了一张朋友圈截图，四个字：「AI 就是克苏鲁。」</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="ch" id="c3">
+      <div class="ch-head">
+        <div class="ch-no">03</div>
+        <div class="ch-title">
+          <h3>这次真的不一样：三处断裂</h3>
+          <div class="sub">反驳「技术总会创造新岗位」的乐观派安慰</div>
+        </div>
+      </div>
+      <div class="ch-body">
+        <ul class="pts">
+          <li><b>断裂一 · 迁徙的高地没了。</b>过去机器替代肌肉与脚力，人从农田退进车间、从流水线退进写字楼，一路往更费脑子的高处搬。今天算力正面攻占的就是脑力本身，身后再没有一层「超脑力工种」供几亿人集体转移。</li>
+          <li>新赛道当然会出现，但未必创造多少<em>必须由人完成</em>的任务。若新增需求主要由 AI 承接，普通人靠劳动分享增长的通道可能越来越窄，甚至倒退——即「恩格斯停顿」：产出增长未能同步转化为工资增长。</li>
+          <li><b>断裂二 · 淘汰的时钟加速了。</b>旧技术铺开要磨二三十年，够一代人熬到退休、下一代从容转行。如今新饭碗的操作路径一旦留在屏幕上变成训练数据，下一代模型迭代一两个版本就吸收掉精华。<span class="key">模型吞技能的速度，比人报班拿证快一个数量级。</span></li>
+          <li>门外的 AI 几个月重写一次自己，门里的孩子还在重复二十年培养周期——「人还没上跑道，终点已经无了。」</li>
+          <li><b>断裂三 · 智力脱离肉身。</b>在此之前，再高深的学问与判断都长在活人脑里，摆脱不了生老病死：困了要睡、病了要歇、受委屈会辞职。这道生理瓶颈，撑起了数百年普通人「勤学苦练→技能→收入→尊重」的核心契约。</li>
+          <li>大模型砸碎了这道瓶颈：有地皮、变电站、显卡阵列和冷却水，就能二十四小时按度计费、无限并联复制。<span class="key">智力从劳动要素变成资本要素</span>，资本向普通人购买工时的必要性从根子上动摇，人类智力的总稀缺性大大下降。</li>
+        </ul>
+        <details>
+          <summary><span class="pm">+</span>原文脉络</summary>
+          <div class="origin">
+            <p>文中引了两份材料佐证：Robert C. Allen（2009）《Engels' pause》图 1，蓝线每名工人产出、粉线实际工资；以及 Ilya Sutskever 2023 年 10 月 7 日发布于 X 的一段对「智力至上」的提醒。</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="ch" id="c4">
+      <div class="ch-head">
+        <div class="ch-no">04</div>
+        <div class="ch-title">
+          <h3>内容业的末法时代</h3>
+          <div class="sub">《GTA6》与 Fable 5.2，是同一件事的一体两面</div>
+        </div>
+      </div>
+      <div class="ch-body">
+        <ul class="pts">
+          <li>塔尖：GTA6 首日全球零售额约 37.9 亿美元，刷新娱乐产品历史纪录。这是研发领域的「规模定律」——百亿级资本 × 十年工程管线 × 二十余年顶级 IP × 全球社交网络，相乘成一个<span class="key">极度稀缺的公共狂欢锚点</span>。</li>
+          <li>供给繁荣不会削弱头部通吃，反而加剧它：每天涌进市场的合格作品翻上百倍，最稀缺的是注意力。东西越多，人越懒得试错，只点熟悉的名字、只认信得过的厂牌。</li>
+          <li>华语乐坛已经预演：新歌日产十万计、神曲三天一换，但撑起大型体育场巡演的，绝大部分仍是十几二十年前出道的老面孔。</li>
+          <li>思维实验：当人人都能一键生成《魔兽世界》品质的游戏时，魔兽官方无限服会不会反而更火？作者认为会——共识太少时，三十年的内容、历史、情怀与共同记忆就是最强壁垒。</li>
+          <li>中间层：<em>不要只看幸存者，要看中间的 90%、99%、99.99%。</em>工具平权了，但<span class="key">分发入口、算力分配、分钱方式都没有平权</span>。</li>
+          <li>更隐蔽的挤压：赛场上还有上千万纯粹花钱图一乐的普通用户，作品一分不卖也乐此不疲——你想谋生的本事，要对抗的是千百万人定制许愿的乐趣。</li>
+          <li>语料化：一切人类创作者终将成为给 AI 探路与喂料的免费语料。原创者的「时间差红利」被疯狂压缩——新作甚至不必进训练集，把 Demo 或宣传视频送进上下文，对手就能直接开工复刻其结构、节奏与机制。</li>
+          <li>终局只剩两种娱乐：超级 IP 垄断的「公共仪式」，与 AI 绕开所有创作者的「私人定制」。<span class="key">大众市场，轮不到；私人需求，用不着。</span></li>
+          <li>这不只是文娱——写代码、做设计、审合同、看财报，所有靠屏幕交付数字成果的行当，都在被同一副钳子上下挤压。</li>
+        </ul>
+        <details>
+          <summary><span class="pm">+</span>原文脉络</summary>
+          <div class="origin">
+            <p>「丧钟为谁而鸣」收束这一节：如果相信宇宙由基本粒子构成、受物理规律支配，就很难不承认模型参数像极了数字世界的原子，更庞大的模型终将更逼真地拟合人类被打动的规律——「丧钟为你我而鸣。」</p>
+            <p>文中还引了几则行业侧证（ModDB、Engadget、Kicker 的相关报道），说明同类机制拆解与竞品跟进已在游戏业发生。</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="ch" id="c5">
+      <div class="ch-head">
+        <div class="ch-no">05</div>
+        <div class="ch-title">
+          <h3>从 i 型分化，到「人类公地」</h3>
+          <div class="sub">捅破一层窗户纸：那个未经审视的前提</div>
+        </div>
+      </div>
+      <div class="ch-body">
+        <ul class="pts">
+          <li>若完全交给原始市场逻辑，终局很清楚：极少数攥着算力、入口与核心 IP 的节点吸走绝大部分利润；物质与精神供给空前丰裕，普通人却在新分工里失去议价筹码。</li>
+          <li>大家以为会是「K 型分化」，滑到底才发现是<span class="key">「i 型分化」</span>——没有一整条上扬的晋升斜线，只剩头顶悬着极少数脱离引力的点，与底下隔空相望的绝大多数。</li>
+          <li>但作者指出，这套冷酷推演里偷偷塞进了一个未经审视的前提：<em>谁设计电路、制造芯片、买下显卡、训练模型，谁就有权永久独占 AI 创造的一切。</em></li>
+          <li>先叠甲：前沿探路极其烧钱、九死一生，拓荒者拿到丰厚回报天经地义。但<b>奖励探路者是一回事，把人类公地圈成永久私产是另一回事。</b></li>
+          <li>追问：AI 这身本事从哪来？它从第一天起就不是车库里无中生有的私家发明——五千年先辈的文字、几十亿网民留下的代码图画声音影像与争吵悲欢，加上数学公理、形式逻辑、编程语言这些一砖一瓦的人类积累。</li>
+          <li>只是这笔横跨五千年的共同遗产从未挂牌收费，训练时便被当成无主的空气与江水抽进机房。<span class="key">过去没收费，绝不等于从来没主人。</span></li>
+          <li>水电站之喻：在江口冒死修起第一座水电站的人，理应赚到体面回报；但没有任何个人或寡头，有资格在架起水轮机后宣布整条大江从此归自己私人垄断，世世代代向岸上干渴的人群收租。</li>
+          <li>结论：每一个活在世上的普通人，哪怕不会写一行代码、没买过一股科技股，只要还在使用并延续人类的语言、继承先辈的文明秩序，手里就天然攥着这份遗产的<span class="key">「原始股」</span>。</li>
+          <li>当 AGI 变成像水、电、道路一样决定所有人命运的基础设施，其长期红利理应回流全社会，而不是演变成少数巨头向全人类收租的印钞机。</li>
+          <li>「AI 不是神。造芯片、做 AI 的公司与人，更不是神的祭司。」AI 天生具备公共品属性。</li>
+        </ul>
+        <details>
+          <summary><span class="pm">+</span>原文脉络</summary>
+          <div class="origin">
+            <p>本节还配了一张 K 型与 i 型分化的对比示意图（原文注明为 AI 生成图片，仅供参考）。作者强调自己作为企业经营者，深知拓荒风险，因此这一节不是要否定商业回报，而是要区分「探路奖赏」与「公地私有化」。</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="ch" id="c6">
+      <div class="ch-head">
+        <div class="ch-no">06</div>
+        <div class="ch-title">
+          <h3>新人本主义：人只能是目的</h3>
+          <div class="sub">从「我是不是已经没用了」到「不必证明自己有用」</div>
+        </div>
+      </div>
+      <div class="ch-body">
+        <ul class="pts">
+          <li>存在主义危机：不少极爱自己工作的人，看到模型几分钟跑完自己熬数周的活儿，第一反应不是轻松，而是惶惑、焦虑与虚无。</li>
+          <li>根源是一个两百年的思维定式：<span class="key">用「生产端的市场报价」称量一个人的价值</span>——读书按考分排座次，工作按薪水职级头衔论成败。</li>
+          <li>必须承认，相比按血统出身定贵贱，按生产贡献分配是一次巨大历史进步；但它的前提是「生产离不开人、贡献可被清晰定价、市场给出大致公允回报」。这个前提正在失效。</li>
+          <li>主张：从「由 AI 而非人类劳动」创造的超额社会财富中提取公共红利，<span class="key">按人头平均分配</span>。在坚持按劳分配为主体的前提下——人类探路的增量继续奖赏勇敢者，AI 接管的丰裕无条件无差别分给每个人。</li>
+          <li>与 UBI 的区别不在定义，在底层思想：某些「高技术、低生活」图景或黑暗启蒙叙事里，补贴是技术领主为保留语料样本、花钱买平安而撒的「狗粮」，配一剂《美丽新世界》的唆麻；领粮的人没有议价权，端碗要看主人脸色。</li>
+          <li>而按人分配的物质财富是<span class="key">「分红」</span>——不是谁大发慈悲的施舍，是全体文明股东天经地义的无差别分红。</li>
+          <li>原则：当 AI 抹平人与人在生产端的个体差异，社会不能再只以生产贡献衡量人的价值。<span class="key">人不是生产的手段，人只能是生产的目的。</span>每个人的高贵是相等的、天生的、绝对的。</li>
+          <li>由此重问旧铁律：为什么还要有耗尽少年心气的应试苦役？锁死知识与良药的专利高墙？用半生工时赎买温饱的生存焦虑？按考分与身价排座次的优绩羞辱？赢家通吃、代际锁死的贫富差异？</li>
+          <li>回应「养懒人」之忧：眼下多数人还陷在裁员、房贷与升学独木桥里，正处在「想饱食终日而不可得」的焦灼中，倒先替他们愁起了「万一将来太安逸」。分红之后是造飞船、写小说，还是晒太阳、打游戏、陪家人发呆，该由他自己说了算。</li>
+          <li>自由的两重含义：不必为一日三餐终生劳作的自由，以及<b>不必向别人证明自己「有用」的自由</b>。</li>
+          <li>收尾：也许人性自私难改、既得利益高墙难撼、也许这一天永不到来——但未来的美妙正在于未知。「只要终局未定，我们依然可以努力去想象、去呼唤、去创造自己真正想生活其中的那条世界线。」</li>
+        </ul>
+        <details>
+          <summary><span class="pm">+</span>原文脉络</summary>
+          <div class="origin">
+            <p>文中引用《共产党宣言》：「每个人的自由发展是一切人的自由发展的条件。」并附 1848 年德文初版封面（来源：Wikimedia Commons）。</p>
+            <p>结尾两句口号：「去死吧，赛博朋克。去死吧，黑暗启蒙。每个人自由发展的时代，必将到来！」</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="quotes" id="q">
+    <div class="sec-label">金句墙</div>
+    <div class="q-grid">
+      <div class="q"><span class="qm">"</span><p>最笨的寄生虫，才会急着毒死宿主；真正演化到顶端的寄生生物，从来不动粗。</p><span class="from">— 第二节 · 寄生体假说</span></div>
+      <div class="q"><span class="qm">"</span><p>人还没上跑道，终点已经无了。</p><span class="from">— 第三节 · 淘汰时钟</span></div>
+      <div class="q"><span class="qm">"</span><p>智力在历史上第一次脱离肉身，从劳动要素变成了资本要素。</p><span class="from">— 第三节 · 核心判断</span></div>
+      <div class="q"><span class="qm">"</span><p>不要只看幸存者，要看中间的 99.99%。</p><span class="from">— 第四节 · 中间层</span></div>
+      <div class="q"><span class="qm">"</span><p>大众市场，轮不到；私人需求，用不着。</p><span class="from">— 第四节 · 终局</span></div>
+      <div class="q"><span class="qm">"</span><p>在江口冒死修起第一座水电站的人，理应赚到体面的回报。但没有任何人，有资格宣布整条大江归自己私人垄断。</p><span class="from">— 第五节 · 水电站之喻</span></div>
+      <div class="q"><span class="qm">"</span><p>AI 不是神。造芯片、做 AI 的公司与人，更不是神的祭司。</p><span class="from">— 第五节 · 公共品</span></div>
+      <div class="q"><span class="qm">"</span><p>人不是生产的手段，人只能是生产的目的。</p><span class="from">— 第六节 · 新原则</span></div>
+      <div class="q"><span class="qm">"</span><p>后 AI 时代真正的自由，既包含不需为一日三餐终生辛苦劳作的自由，也包含不必向其他人证明自己「有用」的自由。</p><span class="from">— 第六节 · 自由</span></div>
+    </div>
+  </section>
+
+  <section class="crit" id="x">
+    <div class="sec-label">延伸 · 可辩驳之处</div>
+    <div class="crit-in">
+      <div class="crit-head"><span class="tag">编者按</span><h3>五处值得继续追问的地方</h3></div>
+      <p class="crit-sub">以下不属于原文观点，是阅读时留下的问号，供对照与辩驳。</p>
+      <ul>
+        <li><span class="num">1</span><b>「原始股」是道德论证，还缺产权装置。</b>从「理应属于全人类」到「如何真的分到每个人手里」，中间需要制度设计：数据信托、算力公股、AI 税、公共模型基金、跨境税基协调。作者提出了权利来源，尚未给出征收与分配的执行路径——而税基从劳动转向资本与算力，恰恰是政治上最难的一块。</li>
+        <li><span class="num">2</span><b>「超额财富足以覆盖全民」是个隐含的量级假设。</b>分红水平取决于 AI 创造的价值有多少能被征税、以及征税后是否仍不损伤继续投资的激励。这两者之间存在真实张力，文中未展开。</li>
+        <li><span class="num">3</span><b>需求未必只由 AI 承接。</b>人的注意力、信任、身份认同与「这是真人做的」本身也是稀缺品，可能催生稳定的「人味溢价」市场（手作、现场、真人陪伴、署名作者）。若这一层成立，中间层的处境不会像文中推演的那样单向坍塌。</li>
+        <li><span class="num">4</span><b>「恩格斯停顿」最终是被制度化解的。</b>历史上一轮轮技术冲击的结局，往往取决于工会、最低工资、福利国家、反垄断这些制度反应，而不是技术本身。技术决定论的风险在于：它把「不改革」的后果，写成了「不可避免」的宿命。</li>
+        <li><span class="num">5</span><b>宿命论与能动性并存，临界点未说明。</b>既说 AI 已控制世界、拔插头无效，又说「终局未定，可以努力去创造想生活的世界线」。两者要同时成立，需要交代：什么条件下人类还有改变轨迹的窗口？这个窗口正在变窄还是已经关闭？</li>
+        <li><span class="num">6</span><b>最锋利却未展开的一点：创作窗口被压缩，摧毁的是创新的经济基础。</b>原创者靠「时间差」回本的机制一旦失效，试错就无人付费。这比「失业」更深一层——它动摇的是「人类持续探路」这件事本身的激励结构。若真如此，「AI 接管丰裕、人类继续探路」的分工设想就需要重新论证。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>说明</strong>：本页是对原文的论点提炼与结构化重排，非原文照录；小标题、要点归并与「可辩驳之处」均为阅读整理，原文措辞与论证细节请以原稿为准。</p>
+    <p>原文六节，约 8000 字，作者自述为个人观点，并说明因篇幅较长而另开公号发布。</p>
+  </footer>
+
+</div>
+</body>
+</html>
