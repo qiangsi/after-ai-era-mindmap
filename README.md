@@ -2,6 +2,8 @@
 
 对长文《后 AI 时代最重要的问题》（约 8000 字）的结构化精读整理，单文件 HTML，无外部依赖。
 
+**在线版**：https://qiangsi.github.io/after-ai-era-mindmap/ （GitHub Pages，main 分支根目录）
+
 ## 内容结构
 
 论证主线：**信号 → 暴论 → 断裂 → 末法 → 反驳 → 主张**
@@ -28,5 +30,6 @@
 ## 更新
 
 ```powershell
-.\sync.ps1 -Msg "说明"
+.\sync.ps1 -Msg "说明"          # 只提交推送
+.\sync.ps1 -Msg "说明" -Deploy  # 同时触发 Pages 重建
 ```
